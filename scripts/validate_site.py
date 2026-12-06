@@ -20,6 +20,16 @@ class SiteParser(HTMLParser):
         self.ids: set[str] = set()
         self.duplicates: set[str] = set()
         self.references: list[tuple[str, str]] = []
+        self.images_without_alt: list[str] = []
+        self.blank_targets_without_rel: list[str] = []
+        self.aria_controls: list[str] = []
+        self.main_count = 0
+        self.h1_count = 0
+        self.nav_without_name = 0
+        self.document_has_lang = False
+        self.has_viewport = False
+        self.has_skip_link = False
+        self.invalid_menu_buttons: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
@@ -28,6 +38,33 @@ class SiteParser(HTMLParser):
             if element_id in self.ids:
                 self.duplicates.add(element_id)
             self.ids.add(element_id)
+
+        if tag == "html":
+            self.document_has_lang = bool(values.get("lang"))
+        elif tag == "meta" and values.get("name", "").lower() == "viewport":
+            self.has_viewport = bool(values.get("content"))
+        elif tag == "main":
+            self.main_count += 1
+        elif tag == "h1":
+            self.h1_count += 1
+        elif tag == "nav":
+            if not (values.get("aria-label") or values.get("aria-labelledby")):
+                self.nav_without_name += 1
+        elif tag == "img" and "alt" not in values:
+            self.images_without_alt.append(values.get("src") or "(src отсутствует)")
+        elif tag == "a":
+            classes = (values.get("class") or "").split()
+            if "skip-link" in classes and values.get("href") == "#main":
+                self.has_skip_link = True
+            if (values.get("target") or "").lower() == "_blank":
+                rel = set((values.get("rel") or "").lower().split())
+                if not {"noopener", "noreferrer"}.issubset(rel):
+                    self.blank_targets_without_rel.append(values.get("href") or "(href отсутствует)")
+        elif tag == "button" and "menu-toggle" in (values.get("class") or "").split():
+            if not values.get("aria-label") or "aria-expanded" not in values or not values.get("aria-controls"):
+                self.invalid_menu_buttons.append("кнопка .menu-toggle должна иметь aria-label, aria-expanded и aria-controls")
+            elif values.get("aria-controls"):
+                self.aria_controls.append(values["aria-controls"])
 
         for attribute in ("href", "src"):
             value = values.get(attribute)
@@ -72,6 +109,36 @@ def main() -> int:
         parser.close()
     except Exception as exc:  # HTMLParser raises on malformed character references
         fail(f"could not parse index.html: {exc}")
+        errors += 1
+
+    structural_checks = [
+        (parser.document_has_lang, "html element must declare a non-empty lang attribute"),
+        (parser.has_viewport, "missing viewport meta tag"),
+        (parser.main_count == 1, f"expected exactly one main landmark, found {parser.main_count}"),
+        (parser.h1_count == 1, f"expected exactly one h1, found {parser.h1_count}"),
+        (parser.has_skip_link, "missing skip link to #main"),
+        (parser.nav_without_name == 0, f"{parser.nav_without_name} nav landmark(s) missing an accessible name"),
+    ]
+    for passed, message in structural_checks:
+        if not passed:
+            fail(message)
+            errors += 1
+
+    for image_src in parser.images_without_alt:
+        fail(f"img is missing alt attribute: {image_src}")
+        errors += 1
+
+    for href in parser.blank_targets_without_rel:
+        fail(f"target=_blank link must include rel=noopener noreferrer: {href}")
+        errors += 1
+
+    for control_id in parser.aria_controls:
+        if control_id not in parser.ids:
+            fail(f"aria-controls references missing id: #{control_id}")
+            errors += 1
+
+    for message in parser.invalid_menu_buttons:
+        fail(message)
         errors += 1
 
     for duplicate in sorted(parser.duplicates):
