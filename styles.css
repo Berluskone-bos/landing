@@ -52,7 +52,9 @@ a:focus-visible,button:focus-visible{outline:3px solid #006b7a;outline-offset:4p
 .text-link{display:inline-flex;margin-top:18px;padding-bottom:7px;border-bottom:1px solid #00AFC7;font-size:11px;font-weight:800}
 .value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:82px}
 .value-card{padding:27px 28px 30px;border-top:1px solid #cbd3d1;background:rgba(255,255,255,.52)}
-.value-number,.product-index,.step>span{font-size:10px;color:#008da3;font-weight:800;letter-spacing:.12em}
+.value-number,.product-index,.step>span{font-size:10px;font-weight:800;letter-spacing:.12em}
+.value-number,.step>span{color:#007b91}
+.product-index{color:#66D6E6}
 .value-card h3{margin:25px 0 8px;font-size:17px;letter-spacing:-.03em}
 .value-card p{max-width:280px;margin:0;color:var(--muted);font-size:12px;line-height:1.8}
 .products{background:#101B4D;color:#fff}
@@ -60,7 +62,8 @@ a:focus-visible,button:focus-visible{outline:3px solid #006b7a;outline-offset:4p
 .section-heading>p{max-width:340px;margin:0 0 7px;color:#627584;font-size:13px;line-height:1.9}
 .products .section-heading>p{color:#b5c5ce}
 .products .eyebrow{color:#b5c5ce}
-.business .eyebrow,.contact .eyebrow{color:#627584}
+.business .eyebrow{color:#536879}
+.contact .eyebrow{color:#8093a0}
 .products .section-heading h2 em,.business h2 em,.contact h2 em{color:var(--accent)}
 .product-layout{display:grid;grid-template-columns:.86fr 1.14fr;gap:28px}
 .product-feature{min-height:490px;position:relative;overflow:hidden;background:linear-gradient(145deg,#16345a,#101B4D 66%,#101820);padding:30px;display:flex;flex-direction:column;justify-content:space-between}
@@ -77,7 +80,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #006b7a;outline-offset:4p
 .product-list{border-top:1px solid #d6e2e8}
 .product-row{min-height:122px;display:grid;grid-template-columns:42px 1fr 24px;gap:18px;align-items:center;border-bottom:1px solid #d6e2e8}
 .product-row h3{margin:0 0 6px;font-size:16px;letter-spacing:-.02em}
-.product-row p{max-width:430px;margin:0;color:#627584;font-size:11px;line-height:1.7}
+.product-row p{max-width:430px;margin:0;color:#8093a0;font-size:11px;line-height:1.7}
 .product-arrow{color:var(--accent);font-size:18px}
 .business{background:#eaf3f7;color:#101B4D}
 .business-grid{display:grid;grid-template-columns:1fr .95fr;gap:90px;align-items:center}
