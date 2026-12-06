@@ -106,4 +106,6 @@
 ### 06.12.2026 — расширение CI accessibility checks
 - Сделано: в ветке ci/accessibility-markup-checks расширен статический валидатор HTML-разметки.
 - Добавлены проверки: alt, безопасный rel для target=_blank, lang, viewport, main/h1, skip-link, доступное имя nav и aria-controls.
-- Не проверено: результат CI для новой ветки; изменения пока не в main.
+- PR #8 объединён в `main` коммитом `777654ac3eaeaaa0c864843ae1116a08a72453ca`.
+- Проверки после слияния: Site quality checks run `47676382948` — success; Pages build/deployment run `47676381721` — success.
+- Не проверено: независимое открытие сайта в desktop/mobile браузерах, keyboard-only сценарий и скринридер.
