@@ -7,6 +7,8 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);f
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 button{font:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid #006b7a;outline-offset:4px}
+.site-header a:focus-visible,.site-header button:focus-visible,.hero a:focus-visible,.products a:focus-visible,.site-footer a:focus-visible{outline-color:#66D6E6}
 .container{width:min(var(--container),calc(100% - 64px));margin-inline:auto}
 .skip-link{position:absolute;left:16px;top:-60px;z-index:100;background:#fff;padding:10px 16px}
 .skip-link:focus{top:12px}
@@ -56,7 +58,9 @@ button{font:inherit}
 .products{background:#101B4D;color:#fff}
 .section-heading{display:flex;align-items:end;justify-content:space-between;gap:60px;margin-bottom:54px}
 .section-heading>p{max-width:340px;margin:0 0 7px;color:#627584;font-size:13px;line-height:1.9}
-.products .eyebrow,.business .eyebrow,.contact .eyebrow{color:#627584}
+.products .section-heading>p{color:#b5c5ce}
+.products .eyebrow{color:#b5c5ce}
+.business .eyebrow,.contact .eyebrow{color:#627584}
 .products .section-heading h2 em,.business h2 em,.contact h2 em{color:var(--accent)}
 .product-layout{display:grid;grid-template-columns:.86fr 1.14fr;gap:28px}
 .product-feature{min-height:490px;position:relative;overflow:hidden;background:linear-gradient(145deg,#16345a,#101B4D 66%,#101820);padding:30px;display:flex;flex-direction:column;justify-content:space-between}
