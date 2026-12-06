@@ -3,19 +3,26 @@
   const navigation = document.querySelector('#primary-nav');
 
   if (menuButton && navigation) {
+    const setMenuOpen = (isOpen) => {
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+      navigation.classList.toggle('is-open', isOpen);
+    };
+
     menuButton.addEventListener('click', () => {
       const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
-      menuButton.setAttribute('aria-expanded', String(!isOpen));
-      menuButton.setAttribute('aria-label', isOpen ? 'Открыть меню' : 'Закрыть меню');
-      navigation.classList.toggle('is-open', !isOpen);
+      setMenuOpen(!isOpen);
     });
 
     navigation.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        menuButton.setAttribute('aria-expanded', 'false');
-        menuButton.setAttribute('aria-label', 'Открыть меню');
-        navigation.classList.remove('is-open');
-      });
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+        menuButton.focus();
+      }
     });
   }
 
