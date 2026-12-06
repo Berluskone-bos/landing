@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
-
 :root{color-scheme:light;--ink:#25282B;--ink-2:#101B4D;--muted:#63717c;--paper:#ffffff;--white:#fff;--line:#e1e8ed;--accent:#00AFC7;--accent-dark:#008da3;--night:#101B4D;--font:'Manrope',Arial,sans-serif;--container:1160px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:88px}

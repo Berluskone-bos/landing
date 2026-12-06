@@ -17,7 +17,7 @@ GitHub Actions workflow `.github/workflows/site-checks.yml` запускает:
 - `python scripts/validate_site.py` — наличие основных файлов, уникальность HTML id, локальные ссылки и ресурсы, fragment-ссылки, безопасность путей, баланс CSS-фигурных скобок и локальные CSS url(); дополнительно — обязательные `alt`, безопасные `target=_blank`, язык документа, viewport, один `main` и `h1`, skip-link, именованные nav-landmarks и корректная связь `aria-controls`.
 - `node --check script.js` — синтаксическая проверка JavaScript.
 
-Проверки PR #3, #4, #6, #7 и #8 завершились успешно. PR #8 объединён в `main` коммитом `777654ac3eaeaaa0c864843ae1116a08a72453ca`; CI (`47676382948`) и GitHub Pages build/deployment (`47676381721`) после слияния завершились успешно. Автоматические проверки не заменяют тестирование в браузере.
+Проверки PR #3, #4, #6, #7, #8 и #9 завершились успешно. PR #8 объединён в `main` коммитом `777654ac3eaeaaa0c864843ae1116a08a72453ca`; PR #9 — коммитом `26c37a6ba6bc364053b1d12132ab03105d46555f`. После PR #9 CI (`47684345356`) и GitHub Pages build/deployment (`47684344623`) завершились успешно. Автоматические проверки не заменяют тестирование в браузере.
 
 ## 3. Что уже присутствует
 
@@ -60,6 +60,7 @@ GitHub Actions workflow `.github/workflows/site-checks.yml` запускает:
 ## 5. Что не проверялось
 
 - Реальное открытие сайта на desktop и mobile в браузерах.
+- Фактическое время загрузки шрифта, LCP, CLS и выигрыш от раннего обнаружения Google Fonts.
 - Ошибки JavaScript в DevTools Console и сетевые ошибки.
 - Фактическая загрузка всех изображений и шрифтов в браузере.
 - Lighthouse, Core Web Vitals и автоматический accessibility scan.
