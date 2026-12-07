@@ -21,6 +21,7 @@ class SiteParser(HTMLParser):
         self.duplicates: set[str] = set()
         self.references: list[tuple[str, str]] = []
         self.images_without_alt: list[str] = []
+        self.images_without_dimensions: list[str] = []
         self.blank_targets_without_rel: list[str] = []
         self.aria_controls: list[str] = []
         self.main_count = 0
@@ -50,8 +51,14 @@ class SiteParser(HTMLParser):
         elif tag == "nav":
             if not (values.get("aria-label") or values.get("aria-labelledby")):
                 self.nav_without_name += 1
-        elif tag == "img" and "alt" not in values:
-            self.images_without_alt.append(values.get("src") or "(src отсутствует)")
+        elif tag == "img":
+            image_src = values.get("src") or "(src отсутствует)"
+            if "alt" not in values:
+                self.images_without_alt.append(image_src)
+            width = values.get("width", "")
+            height = values.get("height", "")
+            if not (width.isdigit() and int(width) > 0 and height.isdigit() and int(height) > 0):
+                self.images_without_dimensions.append(image_src)
         elif tag == "a":
             classes = (values.get("class") or "").split()
             if "skip-link" in classes and values.get("href") == "#main":
@@ -128,6 +135,10 @@ def main() -> int:
         fail(f"img is missing alt attribute: {image_src}")
         errors += 1
 
+    for image_src in parser.images_without_dimensions:
+        fail(f"img must declare positive width and height attributes: {image_src}")
+        errors += 1
+
     for href in parser.blank_targets_without_rel:
         fail(f"target=_blank link must include rel=noopener noreferrer: {href}")
         errors += 1
@@ -180,7 +191,7 @@ def main() -> int:
         return 1
 
     print(f"Site validation passed: {len(parser.ids)} unique IDs and {len(parser.references)} local HTML references checked.")
-    print("CSS braces and local url() references checked.")
+    print("Image alt text and intrinsic dimensions, CSS braces, and local url() references checked.")
     return 0
 
 

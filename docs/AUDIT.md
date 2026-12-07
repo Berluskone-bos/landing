@@ -9,7 +9,7 @@
 - `index.html`: структура документа, язык `ru`, viewport, title/description, семантические области, один основной H1, якорная навигация, локальные ресурсы и Telegram CTA.
 - `styles.css`: адаптивные media queries, focus-visible, reduced-motion, локальные CSS-ресурсы и структурная целостность.
 - `script.js`: синтаксис JavaScript, мобильное меню, закрытие по Escape, возврат фокуса на кнопку и автоматический год.
-- `assets/`: в разметке используются логотип Автопромойл, знак Gulf Western Oil и hero-фон.
+- `assets/`: в разметке используются логотип Автопромойл, знак Gulf Western Oil и hero-фон. Размер изображения Gulf Western Oil подтверждён по PNG IHDR: 436×227 px; эти intrinsic dimensions указаны в HTML, чтобы браузер резервировал место до загрузки.
 
 ## 2. Автоматические проверки
 
@@ -17,7 +17,7 @@ GitHub Actions workflow `.github/workflows/site-checks.yml` запускает:
 - `python scripts/validate_site.py` — наличие основных файлов, уникальность HTML id, локальные ссылки и ресурсы, fragment-ссылки, безопасность путей, баланс CSS-фигурных скобок и локальные CSS url(); дополнительно — обязательные `alt`, безопасные `target=_blank`, язык документа, viewport, один `main` и `h1`, skip-link, именованные nav-landmarks и корректная связь `aria-controls`.
 - `node --check script.js` — синтаксическая проверка JavaScript.
 
-Проверки PR #3, #4, #6, #7, #8 и #9 завершились успешно. PR #8 объединён в `main` коммитом `777654ac3eaeaaa0c864843ae1116a08a72453ca`; PR #9 — коммитом `26c37a6ba6bc364053b1d12132ab03105d46555f`. После PR #9 CI (`47684345356`) и GitHub Pages build/deployment (`47684344623`) завершились успешно. Автоматические проверки не заменяют тестирование в браузере.
+Проверки PR #3, #4, #6, #7, #8, #9 и #10 завершились успешно. PR #8 объединён в `main` коммитом `777654ac3eaeaaa0c864843ae1116a08a72453ca`; PR #9 — `26c37a6ba6bc364053b1d12132ab03105d46555f`; PR #10 — `fc03d7fd892d0212a8e2a5541e6abe3e20029af2`. После PR #10 CI (`47684756951`) и GitHub Pages build/deployment (`47684755860`) завершились успешно. Автоматические проверки не заменяют тестирование в браузере.
 
 ## 3. Что уже присутствует
 
@@ -61,6 +61,7 @@ GitHub Actions workflow `.github/workflows/site-checks.yml` запускает:
 
 - Реальное открытие сайта на desktop и mobile в браузерах.
 - Фактическое время загрузки шрифта, LCP, CLS и выигрыш от раннего обнаружения Google Fonts.
+- Измеренный CLS для всех компонентов и изображений на опубликованном сайте.
 - Ошибки JavaScript в DevTools Console и сетевые ошибки.
 - Фактическая загрузка всех изображений и шрифтов в браузере.
 - Lighthouse, Core Web Vitals и автоматический accessibility scan.
